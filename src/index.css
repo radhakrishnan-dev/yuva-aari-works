@@ -1,0 +1,236 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* YUVA AARI WORKS - Premium Embroidery Brand Design System
+   Primary: Dark Forest Green (#1B4D3E)
+   Accent: Gold (#D4AF37)
+   Background: Clean white with cream accents
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Dark Forest Green Theme */
+    --background: 0 0% 100%;
+    --foreground: 160 45% 15%;
+
+    --card: 40 20% 98%;
+    --card-foreground: 160 45% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 160 45% 15%;
+
+    /* Primary: Dark Forest Green #1B4D3E */
+    --primary: 160 48% 20%;
+    --primary-foreground: 40 30% 95%;
+
+    /* Secondary: Cream/Off-white */
+    --secondary: 40 30% 96%;
+    --secondary-foreground: 160 48% 20%;
+
+    /* Muted: Light cream */
+    --muted: 40 20% 94%;
+    --muted-foreground: 160 20% 40%;
+
+    /* Accent: Gold #D4AF37 */
+    --accent: 43 65% 52%;
+    --accent-foreground: 160 45% 15%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 40 20% 88%;
+    --input: 40 20% 88%;
+    --ring: 160 48% 20%;
+
+    --radius: 0.5rem;
+
+    /* Custom brand colors */
+    --forest: 160 48% 20%;
+    --forest-light: 160 35% 35%;
+    --forest-dark: 160 55% 12%;
+    --gold: 43 65% 52%;
+    --gold-light: 43 70% 65%;
+    --gold-dark: 43 60% 40%;
+    --cream: 40 30% 96%;
+    --cream-dark: 40 25% 92%;
+
+    /* Sidebar (if needed) */
+    --sidebar-background: 160 48% 20%;
+    --sidebar-foreground: 40 30% 95%;
+    --sidebar-primary: 43 65% 52%;
+    --sidebar-primary-foreground: 160 45% 15%;
+    --sidebar-accent: 160 35% 25%;
+    --sidebar-accent-foreground: 40 30% 95%;
+    --sidebar-border: 160 40% 25%;
+    --sidebar-ring: 43 65% 52%;
+  }
+
+  .dark {
+    --background: 160 45% 8%;
+    --foreground: 40 30% 95%;
+
+    --card: 160 40% 12%;
+    --card-foreground: 40 30% 95%;
+
+    --popover: 160 40% 12%;
+    --popover-foreground: 40 30% 95%;
+
+    --primary: 43 65% 52%;
+    --primary-foreground: 160 45% 10%;
+
+    --secondary: 160 35% 18%;
+    --secondary-foreground: 40 30% 95%;
+
+    --muted: 160 30% 20%;
+    --muted-foreground: 40 20% 70%;
+
+    --accent: 43 65% 52%;
+    --accent-foreground: 160 45% 10%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 160 30% 22%;
+    --input: 160 30% 22%;
+    --ring: 43 65% 52%;
+
+    --sidebar-background: 160 50% 6%;
+    --sidebar-foreground: 40 30% 95%;
+    --sidebar-primary: 43 65% 52%;
+    --sidebar-primary-foreground: 160 45% 10%;
+    --sidebar-accent: 160 35% 15%;
+    --sidebar-accent-foreground: 40 30% 95%;
+    --sidebar-border: 160 35% 15%;
+    --sidebar-ring: 43 65% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', serif;
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .font-body {
+    font-family: 'Poppins', sans-serif;
+  }
+
+  /* Custom animations */
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.3s ease-out forwards;
+  }
+
+  /* Gradient utilities */
+  .gradient-forest {
+    background: linear-gradient(135deg, hsl(var(--forest)) 0%, hsl(var(--forest-dark)) 100%);
+  }
+
+  .gradient-gold {
+    background: linear-gradient(135deg, hsl(var(--gold-light)) 0%, hsl(var(--gold)) 100%);
+  }
+
+  /* Touch-friendly utilities */
+  .touch-target {
+    @apply min-h-[48px] min-w-[48px];
+  }
+
+  /* Text gradient */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--gold)) 0%, hsl(var(--gold-dark)) 100%);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.25s ease-out forwards;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-muted;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-primary/30 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-primary/50;
+}
